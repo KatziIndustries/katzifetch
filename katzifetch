@@ -33,15 +33,18 @@ katzi_ascii "9"
 
 echo -e "\x1b[1;95mOS\x1b[1;0m: $NAME"
 
+
 # Arch
 katzi_ascii "10"
 
 echo -e "\x1b[1;95mArch\x1b[1;0m: $(uname -m)"
 
+
 # Kernel
 katzi_ascii "11"
 
 echo -e "\x1b[1;95mKernel\x1b[1;0m: $(uname -s) $(uname -r)"
+
 
 # Uptime
 katzi_ascii "12"
@@ -50,7 +53,23 @@ uptime_since=$(uptime -p)
 
 echo -e "\x1b[1;95mUptime\x1b[1;0m: ${uptime_since:3}"
 
-for i in {13..32}; do
+
+# Katzi Package Manager package counter
+katzi_ascii "13"
+
+echo -en "\x1b[1;95mPackages\x1b[1;0m: "
+
+if ! command -v "kpm" >/dev/null 2>&1
+then
+    echo "kpm not installed shame on you!"
+else
+    # get all packages 
+    kpm_count=$(( $(kpm list -i | wc -l) - 1))
+    echo -e "$kpm_count (kpm)"
+fi
+
+
+for i in {14..32}; do
     katzi_ascii "$i"
     echo
 done
