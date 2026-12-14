@@ -4,13 +4,17 @@ source ./ascii.sh
 source /etc/os-release
 
 # katzi ascii art
+katzi_ascii "6"
+
+echo
+
 katzi_ascii "7"
 
 # get userdata
 name=$(whoami)
 machine=$(cat /etc/hostname)
 
-echo -e "\x1b[1;95m$name\x1b[1;37m@\x1b[1;95m$maschine\x1b[1;0m"
+echo -e "\x1b[1;95m$name\x1b[1;37m@\x1b[1;95m$machine\x1b[1;0m"
 
 katzi_ascii "8"
 
@@ -31,3 +35,8 @@ echo -e "\x1b[1;95mOS\x1b[1;0m: $NAME"
 katzi_ascii "10"
 
 echo -e "\x1b[1;95mArch\x1b[1;0m: $(uname -m)"
+
+for i in {11..32}; do
+    katzi_ascii "$i"
+    echo
+done
