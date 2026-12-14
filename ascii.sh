@@ -6,5 +6,5 @@ katzi_ascii() {
     cmp="NR==$n"
 
     # print the nth line in katzi.ascii
-    echo -en "$(awk $cmp katzi.ascii)"
+    echo -en "$(awk $cmp katzi.ascii)    "
 }
