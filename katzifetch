@@ -10,3 +10,15 @@ name=$(whoami)
 maschine=$(hostname)
 
 echo -e "\x1b[1;95m$name\x1b[1;37m@\x1b[1;95m$maschine\x1b[1;0m"
+
+katzi_ascii "8"
+
+n=$(echo -n "$name@$maschine" | wc -m)
+
+count="1"
+while [ "$count" -le "$n" ]; do
+    echo -n "-"
+    ((count++))
+done
+
+echo 
