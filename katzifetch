@@ -1,13 +1,14 @@
 #!/bin/env bash
 
 source ./ascii.sh
+source /etc/os-release
 
 # katzi ascii art
 katzi_ascii "7"
 
 # get userdata
 name=$(whoami)
-maschine=$(hostname)
+machine=$(cat /etc/hostname)
 
 echo -e "\x1b[1;95m$name\x1b[1;37m@\x1b[1;95m$maschine\x1b[1;0m"
 
@@ -22,3 +23,7 @@ while [ "$count" -le "$n" ]; do
 done
 
 echo 
+
+katzi_ascii "9"
+
+echo -e "\x1b[1;95mOS\x1b[1;0m: $NAME"
