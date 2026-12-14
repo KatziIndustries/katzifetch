@@ -69,7 +69,15 @@ else
 fi
 
 
-for i in {14..32}; do
+# Shell
+katzi_ascii "14"
+
+shell=$(ps -p $$ | awk '$1 != "PID" {print $(NF)}')
+
+echo -e "\x1b[1;95mShell\x1b[1;0m: $shell"
+
+
+for i in {15..32}; do
     katzi_ascii "$i"
     echo
 done
