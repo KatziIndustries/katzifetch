@@ -1,0 +1,12 @@
+#!/bin/env bash
+
+source ./ascii.sh
+
+# katzi ascii art
+katzi_ascii "7"
+
+# get userdata
+name=$(whoami)
+maschine=$(hostname)
+
+echo -e "\x1b[1;95m$name\x1b[1;37m@\x1b[1;95m$maschine\x1b[1;0m"
