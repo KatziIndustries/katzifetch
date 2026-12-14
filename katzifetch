@@ -27,3 +27,7 @@ echo
 katzi_ascii "9"
 
 echo -e "\x1b[1;95mOS\x1b[1;0m: $NAME"
+
+katzi_ascii "10"
+
+echo -e "\x1b[1;95mArch\x1b[1;0m: $(uname -m)"
