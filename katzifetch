@@ -76,8 +76,17 @@ shell=$(ps -p $$ | awk '$1 != "PID" {print $(NF)}')
 
 echo -e "\x1b[1;95mShell\x1b[1;0m: $shell"
 
+# Terminal
+katzi_ascii "15"
 
-for i in {15..32}; do
+# Grand Parent Process ID
+GPPID=$(ps -f $PPID | awk '$1 != "UID" {print $3}')
+
+term=$(ps -p $GPPID | awk '$1 != "PID" {print $(NF)}')
+
+echo -e "\x1b[1;95mTerminal\x1b[1;0m: $term"
+
+for i in {16..32}; do
     katzi_ascii "$i"
     echo
 done
