@@ -92,7 +92,7 @@ katzi_ascii "16"
 if [ -f "/proc/cpuinfo" ]; then
     cpu=$(cat /proc/cpuinfo  | grep 'name'| uniq | awk '{print $4" "$5" "$6" "$7" "$8" "$9" "$10" "$11" "$12" "$13" "$14}')
 else
-   $cpu="Unkown"
+    cpu="Unkown"
 fi
 
 
