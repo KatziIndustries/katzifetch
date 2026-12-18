@@ -101,7 +101,15 @@ mem_total=$(free -h | awk '$1 == "Mem:" {print $2}')
 
 echo -e "\x1b[1;95mMemory\x1b[1;0m: $mem_used / $mem_total"
 
-for i in {17..32}; do
+# Disk
+katzi_ascii "18"
+
+disk_used=$(df / -h | awk '$1 != "Filesystem" {print $3}')
+disk_total=$(df / -h | awk '$1 != "Filesystem" {print $2}')
+
+echo -e "\x1b[1;95mDisk\x1b[1;0m: $disk_used / $disk_total"
+
+for i in {19..32}; do
     katzi_ascii "$i"
     echo
 done
