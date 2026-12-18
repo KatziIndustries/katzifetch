@@ -109,7 +109,17 @@ disk_total=$(df / -h | awk '$1 != "Filesystem" {print $2}')
 
 echo -e "\x1b[1;95mDisk\x1b[1;0m: $disk_used / $disk_total"
 
-for i in {19..32}; do
+# IP
+katzi_ascii "19"
+
+local_ip=$(ip route get 8.8.8.8 | head -1 | awk '{print $7}')
+local_dev=$(ip route get 8.8.8.8 | head -1 | awk '{print $5}')
+
+local_subnet=$(ip -br addr | grep $local_ip | awk '{print $3}')
+
+echo -e "\x1b[1;95mLocal IP ($local_dev)\x1b[1;0m: $local_subnet"
+
+for i in {20..32}; do
     katzi_ascii "$i"
     echo
 done
