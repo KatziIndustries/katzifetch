@@ -85,7 +85,13 @@ then
     term="System"
 else
     GPPID=$(ps -f $PPID | awk '$1 != "UID" {print $3}')
-    term=$(ps -p $GPPID | awk '$1 != "PID" {print $(NF)}')
+
+    if [[ "$GPPID" == "0" ]]
+    then
+        term="System"
+    else
+        term=$(ps -p $GPPID | awk '$1 != "PID" {print $(NF)}')
+    fi
 fi
 
 echo -e "\x1b[1;95mTerminal\x1b[1;0m: $term"
