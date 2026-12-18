@@ -104,18 +104,24 @@ echo -e "\x1b[1;95mMemory\x1b[1;0m: $mem_used / $mem_total"
 # Disk
 katzi_ascii "18"
 
-disk_used=$(df / -h | awk '$1 != "Filesystem" {print $3}')
-disk_total=$(df / -h | awk '$1 != "Filesystem" {print $2}')
+disk_used=$(df / -h 2> /dev/null | awk '$1 != "Filesystem" {print $3}')
+disk_total=$(df / -h 2> /dev/null | awk '$1 != "Filesystem" {print $2}')
 
 echo -e "\x1b[1;95mDisk\x1b[1;0m: $disk_used / $disk_total"
 
 # IP
 katzi_ascii "19"
 
-local_ip=$(ip route get 8.8.8.8 | head -1 | awk '{print $7}')
-local_dev=$(ip route get 8.8.8.8 | head -1 | awk '{print $5}')
+if ! command -v "ip" >/dev/null 2>&1
+then
+    local_dev="lo"
+    local_subnet="127.0.0.1/8"
+else
+    local_ip=$(ip route get 8.8.8.8 | head -1 | awk '{print $7}')
+    local_dev=$(ip route get 8.8.8.8 | head -1 | awk '{print $5}')
 
-local_subnet=$(ip -br addr | grep $local_ip | awk '{print $3}')
+    local_subnet=$(ip -br addr | grep $local_ip | awk '{print $3}')
+fi
 
 echo -e "\x1b[1;95mLocal IP ($local_dev)\x1b[1;0m: $local_subnet"
 
