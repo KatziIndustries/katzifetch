@@ -86,7 +86,14 @@ term=$(ps -p $GPPID | awk '$1 != "PID" {print $(NF)}')
 
 echo -e "\x1b[1;95mTerminal\x1b[1;0m: $term"
 
-for i in {16..32}; do
+# CPU
+katzi_ascii "16"
+
+cpu=$(cat /proc/cpuinfo  | grep 'name'| uniq | awk '{print $4" "$5" "$6" "$7" "$8" "$9" "$10" "$11" "$12" "$13" "$14}')
+
+echo -e "\x1b[1;95mCPU\x1b[1;0m: $cpu"
+
+for i in {17..32}; do
     katzi_ascii "$i"
     echo
 done
