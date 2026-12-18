@@ -93,6 +93,14 @@ cpu=$(cat /proc/cpuinfo  | grep 'name'| uniq | awk '{print $4" "$5" "$6" "$7" "$
 
 echo -e "\x1b[1;95mCPU\x1b[1;0m: $cpu"
 
+# Memory
+katzi_ascii "17"
+
+mem_used=$(free -h | awk '$1 == "Mem:" {print $3}')
+mem_total=$(free -h | awk '$1 == "Mem:" {print $2}')
+
+echo -e "\x1b[1;95mMemory\x1b[1;0m: $mem_used / $mem_total"
+
 for i in {17..32}; do
     katzi_ascii "$i"
     echo
